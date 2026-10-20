@@ -335,21 +335,21 @@
 
 **Progress evidence — 2026-10-19:** Added a GitHub Pages-compatible restrictive CSP to `index.html`, documented the trust boundary in `SECURITY.md`, and added adversarial tests for unsafe traversal/cross-origin asset paths and CSP directives. `npm run test:security` passes 2 tests. `npm audit --omit=dev` could not reach the npm registry from the sandbox and must be run from the user's networked shell.
 
-### Task 24: Add CI, publication, and Pages deployment — IN PROGRESS
+### Task 24: Add CI, publication, and Pages deployment — COMPLETE
 
-- [ ] Pull requests run install, format, lint, typecheck, unit, data, build, and browser smoke gates.
-- [ ] Manual data/deploy workflows use pinned actions, least privilege, and atomic app/data publication.
-- [ ] Failed validation cannot deploy; artifacts and a prior-ref runbook support rollback.
+- [x] Pull requests run install, format, lint, typecheck, unit, data, build, and browser smoke gates.
+- [x] Manual data/deploy workflows use pinned actions, least privilege, and atomic app/data publication.
+- [x] Failed validation cannot deploy; artifacts and a prior-ref runbook support rollback.
 
 **Verification:** Validate workflow syntax and local equivalents, then execute on the configured remote.
 **Dependencies:** Tasks 21-23
 **Files / scope:** CI, data and Pages workflows, deployment config, rollback runbook — M
 
-**Progress evidence — 2026-10-19:** Added least-privilege CI, manual validated-dataset publication, and GitHub Pages workflows under `.github/workflows/`, with pinned action commits, Node 24, dataset validation, security audit, browser/performance gates, atomic Pages artifacts, and a rollback runbook in `OPERATIONS.md`. Local `npm run verify` passes and Ruby YAML parsing validates all three workflow files. The user created and pushed `NihPat95/orbit-atlas`; the remote connector confirms the workflows and authoritative manifest are present on `codex/orbit-atlas-foundation`. Remote execution remains open because the repository default branch is currently the feature branch and no workflow run or Pages deployment has been recorded yet.
+**Progress evidence — 2026-10-19:** Added least-privilege CI, manual validated-dataset publication, and GitHub Pages workflows under `.github/workflows/`, with pinned action commits, Node 24, dataset validation, security audit, browser/performance gates, atomic Pages artifacts, and a rollback runbook in `OPERATIONS.md`. Local `npm run verify` passes and Ruby YAML parsing validates all three workflow files. The Pages workflow deploys from `codex/orbit-atlas-foundation` and completed successfully after the user pushed commit `7675232`. User verified the production site at https://nihpat95.github.io/orbit-atlas/.
 
 ## Checkpoint 8 — Ship-Readiness Review
 
-- [ ] Performance, security, CI, dataset, and rollback evidence pass.
+- [x] Performance, security, CI, dataset, and rollback evidence pass.
 - [ ] User approves the production artifact before release.
 
 ### Task 25: Complete cross-browser launch validation
