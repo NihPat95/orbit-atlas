@@ -362,9 +362,21 @@
 **Dependencies:** Task 24
 **Files / scope:** Browser matrix, release checklist, operations guide, and README — M
 
+## Phase 9 — 3D Visual Upgrade
+
+### Task 26: Add dimensional, textured space rendering — COMPLETE
+
+- [x] Celestial bodies use deterministic local textures, dimensional lighting, rings, atmospheres, comet treatments, and selection glow with a colored fallback.
+- [x] Eight major-planet guides, a visible star/Milky Way environment, and distinct procedural models for all five human-made objects render without changing scientific positions.
+- [x] Reduced motion, focused unit coverage, deterministic browser snapshots, full verification, and performance budgets pass.
+
+**Verification:** `npm run verify && npm run test:e2e -- scene.spec.ts && npm run perf`
+**Dependencies:** Tasks 10, 13-15, and 22
+**Files / scope:** Scene visual profiles, procedural assets, focused render components, scene tests, and visual baselines — L
+
 ## Final Checkpoint — Complete
 
-- [ ] All 25 tasks and checkpoints have evidence.
+- [ ] All 26 tasks and checkpoints have evidence.
 - [ ] The full Definition of Done passes.
 - [ ] Production serves the exact validated dataset version.
 - [ ] Human approval and rollback readiness are recorded.
@@ -372,6 +384,12 @@
 ## Evidence Log
 
 Evidence is appended here when a task completes. Do not pre-check acceptance criteria.
+
+### Task 26 — 2026-11-22
+
+- RED/GREEN: focused tests first failed for missing visual-profile and orbit-guide modules, then passed with all five spacecraft mappings, category fallback, eight closed finite orbit paths, and reduced-motion preference coverage.
+- `npm run verify` passes formatting, lint, type checking, 27 test files / 85 tests, and the production build. `npm run test:e2e -- scene.spec.ts` passes interaction plus deterministic default/Earth/ISS visual states.
+- `npm run perf` passes with a 402,746-byte shell, 9,516-byte initial scene transfer, 129 ms UI readiness, 1,446 ms scene readiness, 1 ms interaction latency, and 60.99 FPS.
 
 ### Task 1 — 2026-10-17
 

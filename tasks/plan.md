@@ -76,6 +76,7 @@ Human-made objects: International Space Station; Hubble Space Telescope; James W
 7. Tasks 19-21: curated 25-object catalog and integrated dataset.
 8. Tasks 22-24: performance, security, and deployment workflows.
 9. Task 25: cross-browser and production release validation.
+10. Task 26: textured celestial bodies, procedural spacecraft, major-planet orbit guides, and a Milky Way environment.
 
 At each checkpoint, record verification evidence in `tasks/todo.md`, stop implementation, and request user review before continuing.
 

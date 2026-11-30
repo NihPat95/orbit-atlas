@@ -19,8 +19,11 @@ import {
   type CameraControllerHandle,
 } from "./CameraController";
 import { ObjectLayer } from "./ObjectLayer";
+import { OrbitGuideLayer } from "./OrbitGuideLayer";
 import { SceneLabels } from "./SceneLabels";
+import { SpaceEnvironment } from "./SpaceEnvironment";
 import { TrajectoryLayer } from "./TrajectoryLayer";
+import { useReducedMotion } from "./useReducedMotion";
 import { WebGLBoundary } from "./WebGLBoundary";
 
 interface OrbitSceneProps {
@@ -58,6 +61,7 @@ function OrbitSceneContent({
   timeIsSupported = true,
   timeUtcMs = PREVIEW_EPOCH_UTC_MS,
 }: OrbitSceneProps) {
+  const reducedMotion = useReducedMotion();
   const positionsRef = useRef<Float32Array<ArrayBufferLike>>(
     new Float32Array(objects.length * 3),
   );
@@ -121,6 +125,8 @@ function OrbitSceneContent({
       aria-busy={status === "loading" || status === "segment-loading"}
       aria-label="Space map"
       className="scene-frame"
+      data-scene-environment="starfield milky-way"
+      data-scene-orbits="eight-major-planets"
       role="region"
     >
       <div className="scene-meta scene-meta--left">
@@ -147,16 +153,23 @@ function OrbitSceneContent({
         onCreated={({ camera }) => setSceneCamera(camera)}
       >
         <color args={["#05090c"]} attach="background" />
-        {[6.4, 7, 7.5, 7.9, 9, 9.6].map((radius) => (
-          <mesh key={radius} rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[radius, 0.006, 4, 128]} />
-            <meshBasicMaterial color="#24414a" transparent opacity={0.42} />
-          </mesh>
-        ))}
+        <fog args={["#05090c", 65, 145]} attach="fog" />
+        <ambientLight color="#7c91a0" intensity={0.28} />
+        <directionalLight
+          color="#9db3c3"
+          intensity={0.48}
+          position={[8, 12, 10]}
+        />
+        <SpaceEnvironment reducedMotion={reducedMotion} />
+        <OrbitGuideLayer
+          referenceFrame={referenceFrame}
+          scaleMode={scaleMode}
+        />
         <ObjectLayer
           objects={objects}
           onSelect={handleSelect}
           positionsRef={positionsRef}
+          reducedMotion={reducedMotion}
           selectedId={selectedId}
         />
         <TrajectoryLayer
